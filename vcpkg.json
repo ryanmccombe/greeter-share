@@ -1,0 +1,8 @@
+{
+  "name": "greeter",
+  "dependencies": [
+    "gtest",
+    "spdlog",
+    "benchmark"
+  ]
+}

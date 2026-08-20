@@ -1,0 +1,13 @@
+build/
+install/
+CMakeUserPresets.json
+assets/
+bin/
+conanfile.txt
+datamodel/
+date/
+deploy/
+docs/
+networking/
+cmakefiles/
+Doxyfile

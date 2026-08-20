@@ -1,0 +1,81 @@
+{
+  "version": 3,
+  "configurePresets": [{
+    "name": "_base",
+    "hidden": true,
+    "binaryDir": "${sourceDir}/build",
+    "toolchainFile":
+      "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+  }, {
+    "name": "default",
+    "displayName": "Default Config",
+    "inherits": "_base",
+    "cacheVariables": {
+      "VCPKG_TARGET_TRIPLET": "x64-mingw-static"
+    }
+  }, {
+      "name": "tidy",
+      "displayName": "Clang-Tidy Checks",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_CXX_CLANG_TIDY": "clang-tidy;-checks=-*,modernize-use-nullptr"
+      }
+  }, {
+    "name": "coverage",
+    "displayName": "Coverage Build",
+    "inherits": "default",
+    "cacheVariables": { "CMAKE_BUILD_TYPE": "Coverage" }
+  }, {
+    "name": "sanitize",
+    "displayName": "Address Sanitizer (ASan)",
+    "inherits": "default",
+    "cacheVariables": {
+      "CMAKE_BUILD_TYPE": "Sanitize",
+      "CMAKE_CXX_COMPILER": "clang++",
+      "CMAKE_C_COMPILER": "clang"
+    }
+  }, {
+    "name": "release",
+    "inherits": "default",
+    "cacheVariables": {
+      "CMAKE_BUILD_TYPE": "Release"
+    }
+  }],
+  "buildPresets": [{
+    "name": "default",
+    "configurePreset": "default"
+  }, {
+    "name": "release",
+    "configurePreset": "release",
+    "configuration": "Release"
+  }, {
+    "name": "coverage",
+    "configurePreset": "coverage"
+  }, { "name": "sanitize", "configurePreset": "sanitize" }],
+  "testPresets": [{
+    "name": "default",
+    "configurePreset": "default",
+    "output": { "outputOnFailure": true },
+    "execution": { "jobs": 8 }
+  }, {
+    "name": "coverage",
+    "inherits": "default",
+    "configurePreset": "coverage"
+  },
+  {
+    "name": "sanitize",
+    "inherits": "default",
+    "configurePreset": "sanitize",
+    "environment": {
+      "ASAN_OPTIONS": "detect_stack_use_after_return=1"
+    }
+  }, {
+    "name": "app-tests",
+    "inherits": "default",
+    "filter": { "include": { "label": "application" } }
+  }, {
+    "name": "lib-tests",
+    "inherits": "default",
+    "filter": { "include": { "label": "library" } }
+  }]
+}
