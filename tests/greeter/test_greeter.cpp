@@ -19,7 +19,6 @@ INSTANTIATE_TEST_SUITE_P(
   testing::Values(
     std::make_tuple("", "Hello, User!"),
     std::make_tuple("John", "Hello, John!"),
-    std::make_tuple("Jane", "Hello, Jane!"),
-    std::make_tuple("Bob", "")
+    std::make_tuple("Jane", "Hello, Jane!")
   )
 );

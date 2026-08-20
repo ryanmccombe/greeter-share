@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 6,
   "configurePresets": [{
     "name": "_base",
     "hidden": true,
@@ -9,9 +9,18 @@
   }, {
     "name": "default",
     "displayName": "Default Config",
+    "inherits": "_base"
+  }, {
+    "name": "mingw-default",
+    "displayName": "Default Config (mingw)",
     "inherits": "_base",
+        "toolchainFile":
+      "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
     "cacheVariables": {
-      "VCPKG_TARGET_TRIPLET": "x64-mingw-static"
+      "VCPKG_TARGET_TRIPLET": "x64-mingw-dynamic",
+      "CMAKE_C_FLAGS_INIT": "-static-libgcc",
+      "CMAKE_CXX_FLAGS_INIT": "-static-libgcc -static-libstdc++",
+      "CMAKE_EXE_LINKER_FLAGS_INIT": "-static-libgcc -static-libstdc++"
     }
   }, {
       "name": "tidy",
@@ -39,6 +48,15 @@
     "inherits": "default",
     "cacheVariables": {
       "CMAKE_BUILD_TYPE": "Release"
+    }
+  }, {
+    "name": "windows-static-release",
+    "inherits": "release",
+    "cacheVariables": {
+      "BUILD_SHARED_LIBS": "OFF",
+      "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreaded",
+      "CMAKE_EXE_LINKER_FLAGS": "/INCREMENTAL:NO",
+      "VCPKG_TARGET_TRIPLET": "x64-windows-static"
     }
   }],
   "buildPresets": [{
@@ -77,5 +95,36 @@
     "name": "lib-tests",
     "inherits": "default",
     "filter": { "include": { "label": "library" } }
-  }]
+  }, {
+      "name": "release",
+      "inherits": "default",
+      "configurePreset": "release"
+    }],
+  "packagePresets": [
+    {
+      "name": "default",
+      "configurePreset": "release",
+      "vendorName": "StudyPlan.dev",
+      "variables": {
+        "CPACK_PACKAGE_CONTACT": "support@studyplan.dev"
+      }
+    }, {
+      "name": "dev-zip",
+      "displayName": "Developer Archive (ZIP)",
+      "inherits": "default",
+      "generators": ["ZIP"],
+      "variables": {
+        "CPACK_COMPONENTS_ALL": "Development",
+        "CPACK_ARCHIVE_COMPONENT_INSTALL": "ON"
+      }
+    }, {
+      "name": "windows-release-installer",
+      "displayName": "Windows Installer (MSI)",
+      "inherits": "default",
+      "generators": ["WIX"],
+      "variables": {
+        "CPACK_COMPONENTS_ALL": "Application;Documentation"
+      }
+    }
+  ]
 }
