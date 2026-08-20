@@ -4,5 +4,6 @@
     "gtest",
     "spdlog",
     "benchmark"
-  ]
+  ],
+  "builtin-baseline": "44a1e4eca5211434b5fefcc25a69bba246c3f861"
 }
